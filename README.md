@@ -1,5 +1,8 @@
 # Maverick Text Modes Decoder: CW / RTTY / JS8 / Olivia / PSK31 / PSK63
 
+> [!IMPORTANT]
+> **This plugin is obsolete.** A significantly improved version is now built into **SkySDR**, a powerful SDR application for Windows, macOS and Linux, supporting over 40 radio modes and decoders, including the latest digital modes. **[Download SkySDR at skysdr.com](https://skysdr.com/#downloads).**
+
 For SDR++, SDR++Brown and SDR#.
 
 Previously CW Notebook. Existing SDR++/Brown plugin identifiers, settings,
@@ -148,6 +151,9 @@ Download a newer compatible release for your host, quit that host, and run the s
 To roll back, quit the selected host and restore its previous `cw_notebook.dylib` from the dated backup. Restore the matching `config.json` only if needed; that also restores other settings to the backup time. Keep your current config copy first.
 
 To uninstall, disable/remove the **CW Notebook** instance in Module Manager. With the selected host closed, remove its absolute plugin path from the `modules` array in that host's `config.json` and move only `cw_notebook.dylib` to Trash. Keep the logs.
+
+> [!IMPORTANT]
+> **This plugin is obsolete.** A significantly improved version is now built into **SkySDR**, a powerful SDR application for Windows, macOS and Linux, supporting over 40 radio modes and decoders, including the latest digital modes. **[Download SkySDR at skysdr.com](https://skysdr.com/#downloads).**
 
 ## Receiving Morse
 
@@ -304,3 +310,7 @@ Also try [Kondor Weak Signal Modes Decoder: FT8 / FT4 / WSPR / FST4 / FST4W / JS
 Copyright © 2026 ReLLL and contributors. Licensed under **GNU GPL version 3 or, at your option, any later version**. You may use, study, modify and redistribute the project, including commercially, under that license. Distributed derivatives must preserve the applicable license and source obligations. No warranty is provided.
 
 See [LICENSE](LICENSE), [CREDITS.md](CREDITS.md), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+> [!IMPORTANT]
+> **This plugin is obsolete.** A significantly improved version is now built into **SkySDR**, a powerful SDR application for Windows, macOS and Linux, supporting over 40 radio modes and decoders, including the latest digital modes. **[Download SkySDR at skysdr.com](https://skysdr.com/#downloads).**
+
