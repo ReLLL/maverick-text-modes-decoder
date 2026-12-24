@@ -1,7 +1,8 @@
 # Maverick Text Modes Decoder: CW / RTTY / JS8 / Olivia / PSK31 / PSK63
 
-> [!IMPORTANT]
-> **This plugin is obsolete.** A significantly improved version is now built into **SkySDR**, a powerful SDR application for Windows, macOS and Linux, supporting over 40 radio modes and decoders, including the latest digital modes. **[Download SkySDR at skysdr.com](https://skysdr.com/#downloads).**
+🚨 **This plugin is obsolete.** A significantly improved version is now built into **SkySDR**, a powerful SDR application for Windows, macOS and Linux, supporting over 40 radio modes and decoders, including the latest digital modes.
+
+⭐ **[Download SkySDR at skysdr.com](https://skysdr.com/#downloads).**
 
 For SDR++, SDR++Brown and SDR#.
 
@@ -49,111 +50,9 @@ Maverick starts with its window hidden. Enabled decoding and CW autosave continu
 
 ## Download and installation
 
-### Platform requirements
+🚨 **This plugin is obsolete.** A significantly improved version is now built into **SkySDR**, a powerful SDR application for Windows, macOS and Linux, supporting over 40 radio modes and decoders, including the latest digital modes.
 
-Separate binaries target **Apple Silicon Macs, macOS 15 or newer**. Brown remains the primary, native host with its full integration. The Brown build targets **SDR++Brown 1.2.1, August 4, 2026 build**; the standard build targets **SDR++ 1.2.0, May 28, 2024 build**. Both are tested on macOS 26. Older macOS versions meeting the build target have not been tested.
-
-Version 1.0.51 additionally builds for **SDR++ 1.3.2, October 23, 2026
-nightly**, with a separate legacy 1.2.0 payload in the standard package.
-The installer chooses the matching verified payload. See
-[validation results and limits](docs/validation.md); build/lifecycle checks are
-separate from reception-quality evidence.
-
-SDR++ forks do not provide a stable plugin ABI. Never interchange the two binaries. A different host build may require rebuilding against its matching headers. Intel macOS, Linux host plugins and other forks are not currently validated. The Windows SDR# preview targets official x64 .NET 9 revision 1.0.0.1921; see [Windows requirements and limits](docs/WINDOWS.md). The standalone decoder tests need neither host.
-
-| Capability | SDR++Brown (primary) | Standard SDR++ |
-| --- | --- | --- |
-| CW/USB/LSB/DSB/AM full-filter capture, timing/recovery and reconnect | Full | Full |
-| Full-capture RTTY, tuned-passband priority, frequency tabs and RTTY AI handoff | Full | Full |
-| Transcript, Markdown logs, archive/rename, selection and clipboard | Full | Full |
-| Explain with AI in default browser | Full | Full |
-| Receiver modulation and Use CW mode | Native Brown commands | Native SDR++ radio interface |
-| Location context | Brown's native My Grid | Optional Receiver grid in Settings > Monitoring; press Enter to save |
-| Brown HTTP diagnostic/automation commands | Retained | Host has no equivalent HTTP server |
-
-Each host keeps its own logs and decoder preferences. Changing hosts does not move, erase or merge logs.
-
-This is an independent community plugin, not an official host release. The binaries are not Developer ID signed or notarized. If macOS or your host rejects one, build locally with matching headers; do not modify the host's signature or disable security protections.
-
-### SDR++Brown installation
-
-1. Install the compatible [SDR++Brown](https://github.com/sannysanoff/SDRPlusPlusBrown), launch it once, then **quit it**.
-2. Download the Apple Silicon ZIP and its `SHA256SUMS.txt` from [Releases](https://github.com/ReLLL/maverick-text-modes-decoder/releases/latest).
-3. In Terminal, open the download folder and verify the ZIP:
-
-   ```sh
-   shasum -a 256 -c SHA256SUMS.txt
-   ```
-
-4. Extract the ZIP, open its folder in Terminal, and run:
-
-   ```sh
-   python3 scripts/install.py --binary cw_notebook.dylib
-   ```
-
-5. Restart Brown. **Maverick Decoder** appears in the sidebar. Start the receiver, choose **CW**, **USB**, **LSB**, **DSB** or **AM** in Radio, and tune one Morse signal inside its filter.
-
-Python 3 is required; no Python packages are needed. The installer refuses to run while Brown is open and checks the binary architecture. It backs up the configuration and previous plugin, then installs outside the signed app bundle.
-
-The installer also requires Apple's Command Line Tools (`otool`,
-`lipo` and `install_name_tool`) and macOS `codesign`. It checks exact host and
-dependency fingerprints, CPU architecture, minimum macOS version and actual
-symbol binding before changing the profile. It repairs dependency paths only
-in a temporary plugin copy and applies an ad hoc signature to that copy.
-The host bundle and its signature are never changed.
-
-### Standard SDR++ installation
-
-Use the **sdrpp** package and its included `cw_notebook.host.json`; the **brown** package is incompatible. Launch the matching SDR++ once, then quit it. From the extracted standard package run:
-
-```sh
-python3 scripts/install.py --host sdrpp --binary cw_notebook.dylib
-```
-
-Restart SDR++ and enable Maverick Decoder. The same decoding and log controls apply. The notebook continues updating when the host sidebar is hidden. For location in AI prompts, open Settings > Monitoring, enter a Maidenhead grid and press Enter. An empty grid is reported as unconfigured.
-
-The installer checks the package's host manifest before changing files, refuses known profiles belonging to the other host, and preserves an existing disabled-plugin preference. Enable the module in Module Manager if an update finds it disabled. `--host brown` is the default; custom profiles still use `--config-dir`.
-
-- Plugin: `~/Library/Application Support/sdrpp-brown/plugins/cw_notebook.dylib`
-- Backups: `~/Library/Application Support/sdrpp-brown/cw-notebook-backups/`
-- Logs: `~/Documents/SDR++Brown/CW Logs/`
-
-For standard SDR++, the profile is `~/Library/Application Support/sdrpp/`, the plugin is in that profile's `plugins/` folder, and logs/preferences are `~/Documents/SDR++/CW Logs/`.
-
-For a custom Brown profile, add `--config-dir "/path/to/profile"`.
-
-For an application outside `/Applications`, add `--app "/path/to/SDR++.app"`
-(or your Brown application). To diagnose without installing, add `--check`:
-
-```sh
-python3 scripts/install.py --host sdrpp --binary cw_notebook.dylib --app "/path/to/SDR++.app" --check
-```
-
-Packages may contain multiple verified revisions of the same host under
-`variants/`. The installer automatically selects a matching local payload.
-It never assumes that a newer VOLK filename, matching version number or matching
-exported symbols establish C++/ImGui compatibility. If no verified payload
-matches, it explains the mismatch before changing the profile. Use a matching
-package or rebuild with the installed host's matching headers and libraries.
-There are no automatic downloads, library aliases or host-bundle repairs.
-
-New builds also check loaded host images before starting decoder workers.
-After an incompatible host update, decoding stays inactive and reports the
-reason to the host console. The module checkbox retains your requested state.
-Quit the host and rerun a matching installer.
-This guard cannot make an unknown host ABI compatible or recover a library the
-host's loader cannot load. Re-run the installer after relocating the host app.
-
-### Update or roll back
-
-Download a newer compatible release for your host, quit that host, and run the same installer with its matching host option. Your logs and decoder preferences remain. There is no automatic updater. Use GitHub's **Watch → Custom → Releases** to follow updates.
-
-To roll back, quit the selected host and restore its previous `cw_notebook.dylib` from the dated backup. Restore the matching `config.json` only if needed; that also restores other settings to the backup time. Keep your current config copy first.
-
-To uninstall, disable/remove the **CW Notebook** instance in Module Manager. With the selected host closed, remove its absolute plugin path from the `modules` array in that host's `config.json` and move only `cw_notebook.dylib` to Trash. Keep the logs.
-
-> [!IMPORTANT]
-> **This plugin is obsolete.** A significantly improved version is now built into **SkySDR**, a powerful SDR application for Windows, macOS and Linux, supporting over 40 radio modes and decoders, including the latest digital modes. **[Download SkySDR at skysdr.com](https://skysdr.com/#downloads).**
+⭐ **[Download SkySDR at skysdr.com](https://skysdr.com/#downloads).**
 
 ## Receiving Morse
 
@@ -191,6 +90,10 @@ If receiver samples stop arriving, the plugin retries its private channel after 
 - Deep fading can destabilize automatic speed. A manual speed lock may help.
 - The displayed transcript is bounded to roughly 80-100 KB; saved logs are not trimmed. Saving failures retain pending text up to a visible 2 MB safety limit.
 - Silence cannot identify a station, and a continuous carrier is not Morse.
+
+🚨 **This plugin is obsolete.** A significantly improved version is now built into **SkySDR**, a powerful SDR application for Windows, macOS and Linux, supporting over 40 radio modes and decoders, including the latest digital modes.
+
+⭐ **[Download SkySDR at skysdr.com](https://skysdr.com/#downloads).**
 
 ## RTTY monitor
 
@@ -311,6 +214,6 @@ Copyright © 2026 ReLLL and contributors. Licensed under **GNU GPL version 3 or,
 
 See [LICENSE](LICENSE), [CREDITS.md](CREDITS.md), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-> [!IMPORTANT]
-> **This plugin is obsolete.** A significantly improved version is now built into **SkySDR**, a powerful SDR application for Windows, macOS and Linux, supporting over 40 radio modes and decoders, including the latest digital modes. **[Download SkySDR at skysdr.com](https://skysdr.com/#downloads).**
+🚨 **This plugin is obsolete.** A significantly improved version is now built into **SkySDR**, a powerful SDR application for Windows, macOS and Linux, supporting over 40 radio modes and decoders, including the latest digital modes.
 
+⭐ **[Download SkySDR at skysdr.com](https://skysdr.com/#downloads).**
